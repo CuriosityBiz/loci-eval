@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from eval.export_transcripts import _output_name, export_transcripts
 
 # ---------------------------------------------------------------------------

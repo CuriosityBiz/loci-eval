@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from eval._store.types import Memory, Room
 from eval.embeddings import FakeEmbedder
 from eval.qa_pairs import QAPair

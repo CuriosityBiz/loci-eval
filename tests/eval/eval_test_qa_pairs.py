@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from eval.qa_pairs import ABILITY_TAGS, load_qa_pairs, validate_qa_pair
 
 # ---------------------------------------------------------------------------

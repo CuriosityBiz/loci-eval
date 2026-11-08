@@ -39,9 +39,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from hypothesis import HealthCheck, given, settings
-from hypothesis import strategies as st
-
 from eval._store.types import Hit, Memory, Room, Scope, normalize_embedding
 from eval.embeddings import FakeEmbedder
 from eval.layer4 import Layer4Retriever, PlacementConfig
@@ -55,6 +52,8 @@ from eval.layer7 import (
 from eval.metrics import MetricReport, batch_eval
 from eval.qa_pairs import QAPair
 from eval.store import MemoryStore
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
 
 # ---------------------------------------------------------------------------
 # Helpers

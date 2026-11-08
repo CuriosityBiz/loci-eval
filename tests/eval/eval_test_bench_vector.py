@@ -19,9 +19,8 @@ from collections.abc import Generator
 from pathlib import Path
 from typing import ClassVar
 
-import pytest
-
 import eval.bench_vector as bench
+import pytest
 from eval._store.types import EMBEDDING_DIM, Scope
 from eval.bench_vector import (
     RANK_AGREEMENT_THRESHOLD,

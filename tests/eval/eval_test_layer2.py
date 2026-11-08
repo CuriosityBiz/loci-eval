@@ -14,7 +14,6 @@ from collections.abc import Generator
 from datetime import UTC, datetime
 
 import pytest
-
 from eval._store.types import Hit, Memory, Room
 from eval.embeddings import FakeEmbedder
 from eval.layer2 import RRF_K, Layer2Retriever, rrf_fuse

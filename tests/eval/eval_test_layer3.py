@@ -18,7 +18,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-
 from eval._store.types import Memory, Room
 from eval.embeddings import FakeEmbedder
 from eval.layer3 import (

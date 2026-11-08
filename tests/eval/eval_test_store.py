@@ -21,9 +21,6 @@ from collections.abc import Generator
 from datetime import UTC, datetime
 
 import pytest
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from eval.store import (
     EMBEDDING_DIM,
     Hit,
@@ -35,6 +32,8 @@ from eval.store import (
     open_connection,
     serialize_embedding,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 # ---------------------------------------------------------------------------
 # Deterministic fake embeddings

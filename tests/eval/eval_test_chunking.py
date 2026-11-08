@@ -4,9 +4,6 @@ from __future__ import annotations
 
 import pytest
 import tiktoken
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from eval.chunking import (
     _CHUNK_SEP,
     DEFAULT_CHUNK_CAP,
@@ -14,6 +11,8 @@ from eval.chunking import (
     _group_exchanges,
     chunk_transcript,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 # ---------------------------------------------------------------------------
 # Fixtures

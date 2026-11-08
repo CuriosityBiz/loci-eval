@@ -8,9 +8,6 @@ from pathlib import Path
 
 import pytest
 import tiktoken
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
 from eval.chunking import (
     _CHUNK_SEP,
     DEFAULT_CHUNK_CAP,
@@ -25,6 +22,8 @@ from eval.chunking_semantic import (
     build_semantic_dataset,
     chunk_transcript_semantic,
 )
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 # ---------------------------------------------------------------------------
 # Fixtures

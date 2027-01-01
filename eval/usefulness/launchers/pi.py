@@ -2304,7 +2304,9 @@ def pi_command(prepared: Prepared) -> list[str]:
         if prepared.mode == ISOLATION_CONTAINER
         else str(paths.sessions)
     )
-    tools = OFF_TOOLS if spec.memory_off else (*OFF_TOOLS, *MEMORY_TOOLS)
+    tools: tuple[str, ...] = (
+        OFF_TOOLS if spec.memory_off else (*OFF_TOOLS, *MEMORY_TOOLS)
+    )
     if spec.write_store:
         tools = (*tools, *MEMORY_WRITE_TOOLS)
     command = [

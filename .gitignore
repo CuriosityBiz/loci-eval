@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Virtual env
+.venv/
+
+# Model caches
+fastembed/
+huggingface/
+.cache/huggingface/
+.cache/fastembed/
+
+# Eval artifacts (batch stores, transcripts, run.json, tasks.json, corpora).
+# Only aggregates reach the repo: results/ carries the markdown tables.
+eval/data/
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.migration.lock
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+hypothesis/
+
+# IDE
+.vscode/
+.idea/

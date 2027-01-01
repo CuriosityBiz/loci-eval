@@ -1,0 +1,86 @@
+[project]
+name = "loci-eval"
+version = "0.1.0"
+description = "Loci usefulness evaluation: harness, reports and results for memory on vs off vs files"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "Apache-2.0" }
+dependencies = [
+    # The product under test. Pinned to the commit the eval container builds
+    # (eval/usefulness/container/Containerfile, MEM_CORE_REF). The harness imports
+    # mem_core directly, so the pin is a dependency, not a convenience.
+    "mem-core[lancedb] @ git+https://github.com/CuriosityBiz/mem-core.git@e06875fc154ddf2923cb30d871358b85a91d5857",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "hypothesis==6.168.3",
+    "ruff==0.16.10",
+    "mypy",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/eval"]
+python_files = ["test_*.py", "eval_test_*.py"]
+pythonpath = "."
+addopts = "--import-mode=importlib"
+markers = [
+    "network: needs a live model endpoint or the network (deselected by default)",
+]
+
+[tool.ruff]
+# Import grouping carried over from mem-core unchanged: `mem_core` is the
+# first-party product (installed here), `eval`/`tests` are ordinary modules at
+# the repo root, exactly as ruff resolves them inside mem-core.
+src = ["eval", "tests"]
+target-version = "py314"
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mem_core", "mem_cli"]
+
+
+[tool.mypy]
+# The strict gate covers the segments the eval plan built (eval/usefulness,
+# eval/bridge, eval/scale) and their tests. The legacy retrieval harness
+# (eval/layer*.py, run_eval, analysis) predates the gate and is not clean; that
+# is carried over from mem-core unchanged, not introduced here.
+files = [
+    "eval/usefulness",
+    "eval/bridge",
+    "eval/scale",
+    "tests/eval/eval_test_bridge.py",
+    "tests/eval/eval_test_run.py",
+    "tests/eval/eval_test_tiers.py",
+    "tests/eval/eval_test_tier_scorecard.py",
+    "tests/eval/conftest.py",
+]
+mypy_path = "."
+strict = true
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+# The pinned product ships no py.typed marker; it is type-checked in its own repo.
+module = ["mem_core", "mem_core.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["yaml.*"]
+ignore_missing_imports = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+# mem-core is a direct git reference (the pin is the point).
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["eval"]

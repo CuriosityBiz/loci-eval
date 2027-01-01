@@ -1,0 +1,50 @@
+name: ci
+
+# The offline gate: lint, types, and the whole tests/eval suite. No network in
+# the tests (the corpus, the stores and the transcripts are git-ignored, and the
+# guards in tests/eval/conftest.py skip the two groups that need the private
+# corpus and mem-core's own checkout), no model call, no container. The only
+# network use in this workflow is `uv sync` fetching the pinned dependencies.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # An empty key is deliberate: a test that tried to grade would fail loudly.
+      OLLAMA_API_KEY: ""
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install (mem-core pinned to the commit the eval container builds)
+        run: uv sync --frozen
+
+      - name: Lint (ruff)
+        run: uv run --no-sync ruff check eval tests
+
+      - name: Format (ruff)
+        run: uv run --no-sync ruff format --check eval tests
+
+      - name: Types (mypy, strict)
+        run: uv run --no-sync mypy
+
+      - name: Tests (offline — no network, no model call)
+        run: uv run --no-sync pytest tests/eval -q
